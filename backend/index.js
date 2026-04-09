@@ -7,7 +7,8 @@ const bcrypt = require('bcrypt');
 const insforge = require('./config/insforge');
 const https = require('https');
 
-dotenv.config();
+const path = require('path');
+dotenv.config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -104,7 +105,14 @@ async function callOpenAI(message) {
             res.on('end', () => {
                 try {
                     const json = JSON.parse(body);
-                    resolve(json.choices[0].message.content);
+                    if (json.choices && json.choices[0] && json.choices[0].message) {
+                        resolve(json.choices[0].message.content);
+                    } else if (json.error) {
+                        reject(new Error(json.error.message || "OpenAI API Error"));
+                    } else {
+                        console.error("Unexpected OpenAI Response:", body);
+                        reject(new Error("Unexpected response structure from OpenAI"));
+                    }
                 } catch (e) {
                     reject(e);
                 }
@@ -142,7 +150,14 @@ async function callClaude(message) {
             res.on('end', () => {
                 try {
                     const json = JSON.parse(body);
-                    resolve(json.content[0].text);
+                    if (json.content && json.content[0] && json.content[0].text) {
+                        resolve(json.content[0].text);
+                    } else if (json.error) {
+                        reject(new Error(json.error.message || "Anthropic API Error"));
+                    } else {
+                        console.error("Unexpected Claude Response:", body);
+                        reject(new Error("Unexpected response structure from Claude"));
+                    }
                 } catch (e) {
                     reject(e);
                 }
@@ -174,7 +189,14 @@ async function callGemini(message) {
             res.on('end', () => {
                 try {
                     const json = JSON.parse(body);
-                    resolve(json.candidates[0].content.parts[0].text);
+                    if (json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts[0]) {
+                        resolve(json.candidates[0].content.parts[0].text);
+                    } else if (json.error) {
+                        reject(new Error(json.error.message || "Gemini API Error"));
+                    } else {
+                        console.error("Unexpected Gemini Response:", body);
+                        reject(new Error("Unexpected response structure from Gemini"));
+                    }
                 } catch (e) {
                     reject(e);
                 }

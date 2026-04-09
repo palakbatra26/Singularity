@@ -9,7 +9,6 @@ export default function Navbar() {
   const links = [
     { href: '/', label: 'Home' },
     { href: '/app', label: 'Workspace' },
-    { href: '/absorb', label: 'Absorb' },
     { href: '/models', label: 'Models' },
     { href: '/settings', label: 'Settings' },
   ];

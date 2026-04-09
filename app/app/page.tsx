@@ -4,11 +4,14 @@ import Navbar from "../../components/Navbar";
 
 export default function Workspace() {
   const [input, setInput] = useState("");
+  const [selectedModel, setSelectedModel] = useState("GPT-4o");
   const [messages, setMessages] = useState([
     { role: 'assistant', content: 'The technological singularity is a hypothetical future point in time at which technological growth becomes uncontrollable and irreversible, resulting in unforeseeable changes to human civilization.\n\nIn the context of AI, it usually refers to the emergence of Artificial General Intelligence (AGI) that can recursively self-improve exponentially, creating superintelligence far beyond cognitive human capacity.' }
   ]);
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
+
+  const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -28,10 +31,10 @@ export default function Workspace() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:5000/api/chat", {
+      const response = await fetch(`${API_URL}/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: userMessage, model: "GPT-4o" })
+        body: JSON.stringify({ message: userMessage, model: selectedModel })
       });
       const data = await response.json();
       setMessages(prev => [...prev, { role: 'assistant', content: data.response || "No response received." }]);
@@ -42,6 +45,12 @@ export default function Workspace() {
     }
   };
 
+  const models = [
+    { name: "GPT-4o", label: "Primary (GPT-4o)", color: "#b6e5ed" },
+    { name: "Claude 3.5", label: "Creative (Claude 3.5)", color: "#9ebaff" },
+    { name: "Gemini Flash", label: "Fast (Gemini Flash)", color: "#ffffff" }
+  ];
+
   return (
     <main className="pt-28 pb-8 px-8 h-[100dvh] w-full flex gap-6 overflow-hidden bg-black text-white">
       <Navbar />
@@ -49,15 +58,19 @@ export default function Workspace() {
         <div className="p-6 border-b border-white/10">
           <h2 className="font-orbitron text-lg text-[#b6e5ed] font-bold tracking-wider mb-4">MODELS</h2>
           <div className="flex flex-col gap-2">
-            <button className="glass-button w-full py-3 px-4 text-left font-medium border-[rgba(182,229,237,0.6)] shadow-[0_0_15px_rgba(182,229,237,0.3)] text-sm">
-              <span className="text-[#b6e5ed] mr-2">●</span> Primary (GPT-4o)
-            </button>
-            <button className="glass-button w-full py-3 px-4 text-left font-medium opacity-60 hover:opacity-100 text-sm">
-              <span className="text-gray-500 mr-2">●</span> Creative (Claude 3.5)
-            </button>
-            <button className="glass-button w-full py-3 px-4 text-left font-medium opacity-60 hover:opacity-100 text-sm">
-              <span className="text-gray-500 mr-2">●</span> Fast (Gemini Flash)
-            </button>
+            {models.map((m) => (
+              <button 
+                key={m.name}
+                onClick={() => setSelectedModel(m.name)}
+                className={`glass-button w-full py-3 px-4 text-left font-medium transition-all ${
+                  selectedModel === m.name 
+                    ? "border-[rgba(182,229,237,0.6)] shadow-[0_0_15px_rgba(182,229,237,0.3)] opacity-100" 
+                    : "opacity-60 hover:opacity-100"
+                } text-sm`}
+              >
+                <span className="mr-2" style={{ color: selectedModel === m.name ? m.color : '#666' }}>●</span> {m.label}
+              </button>
+            ))}
           </div>
         </div>
         
@@ -121,4 +134,5 @@ export default function Workspace() {
     </main>
   );
 }
+
 

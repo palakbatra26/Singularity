@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cyan: #b6e5ed;
+  --color-brand-blue: #9ebaff;
+  --color-dark-bg: #03001c;
+  --color-dark-surface: rgba(15, 15, 30, 0.4);
+}
+
+:root {
+  --glow-color: rgba(182, 229, 237, 0.15);
+}
+
+body {
+  background: linear-gradient(135deg, #03001C 0%, #150935 50%, #000428 100%);
+  color: white;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-orbitron {
+  font-family: var(--font-orbitron), sans-serif;
+}
+
+.glass-panel {
+  background: rgba(20, 15, 45, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 15px var(--glow-color);
+  border-radius: 16px;
+}
+
+.glass-button {
+  background: linear-gradient(135deg, rgba(182, 229, 237, 0.1), rgba(158, 186, 255, 0.1));
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(182, 229, 237, 0.3);
+  box-shadow: 0 0 10px rgba(182, 229, 237, 0.1);
+  transition: all 0.3s ease;
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.glass-button:hover {
+  background: linear-gradient(135deg, rgba(182, 229, 237, 0.2), rgba(158, 186, 255, 0.2));
+  box-shadow: 0 0 20px rgba(182, 229, 237, 0.4);
+  transform: translateY(-2px);
+  border-color: rgba(182, 229, 237, 0.6);
+}
+
+.glass-input {
+  background: rgba(10, 10, 20, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: all 0.3s ease;
+  border-radius: 12px;
+  outline: none;
+}
+
+.glass-input:focus {
+  border-color: rgba(182, 229, 237, 0.5);
+  box-shadow: 0 0 15px rgba(182, 229, 237, 0.2);
+}
+
+.glow-text {
+  background: linear-gradient(to right, #B6E5ED, #9ebaff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  text-shadow: 0 0 20px rgba(182, 229, 237, 0.3);
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.05); }
+}
+
+.glow-bg {
+  position: fixed;
+  filter: blur(100px);
+  z-index: -1;
+  animation: pulse-glow 8s ease-in-out infinite;
+  border-radius: 50%;
+}
